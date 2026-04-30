@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hacere & Kadir Davetiye</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            background-color: #6F7F5A;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            color: white;
+        }
+
+        /* 1. SAYFA: GİRİŞ EKRANI */
+        .welcome-screen {
+            height: 100vh;
+            width: 100%;
+            background-image: url('https://i.pinimg.com/736x/be/bc/0d/bebc0d5e14c6f63832b877ab8d6bc0f0.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 20px;
+            color: #333;
+            text-align: center;
+            animation: bounce 2s infinite;
+            background: rgba(255,255,255,0.7);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+
+        /* 2. SAYFA: ASIL DAVETİYE */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .date-time-split {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 20px;
+        }
+
+        .split-box { flex: 1; padding: 10px; }
+        .split-box h2 { font-family: 'Playfair Display', serif; font-size: 32px; color: #ffffff; }
+        .split-box p { font-size: 18px; color: #e5cc8f; font-weight: 600; margin-top: 5px; }
+        .divider { width: 1px; height: 60px; background-color: #e5cc8f; margin: 0 20px; }
+
+        .countdown-container { display: flex; gap: 15px; margin-bottom: 50px; }
+        .count-item { display: flex; flex-direction: column; align-items: center; min-width: 60px; }
+        .count-number { font-size: 28px; font-weight: 700; color: #e5cc8f; }
+        .count-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #d1d9c9; }
+
+        .program-section { margin-bottom: 50px; max-width: 400px; }
+        .program-title { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 20px; 
+            color: #e5cc8f; 
+            margin-bottom: 20px; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+        }
+        .program-list { list-style: none; font-size: 15px; line-height: 2; color: #f0f0f0; }
+        .program-list li { font-weight: 700; }
+
+        .action-area {
+            width: 100%;
+            max-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .map-container {
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .map-icon { font-size: 32px; color: #e5cc8f; margin-bottom: 8px; }
+        .map-label { font-size: 12px; font-weight: 400; color: #ffffff; letter-spacing: 2px; margin-bottom: 5px; }
+        .map-text { font-size: 14px; font-weight: 700; color: #e5cc8f; letter-spacing: 1px; line-height: 1.4; }
+
+        .heart-section {
+            margin: 10px 0 25px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        .heart-outline { font-size: 35px; color: #ffffff; opacity: 0.8; }
+        .selam-text { 
+            font-size: 14px; 
+            color: #d1d9c9; 
+            line-height: 1.5;
+            padding: 0 10px;
+        }
+
+        .btn-outline { 
+            width: 100%; 
+            padding: 15px; 
+            border-radius: 30px; 
+            cursor: pointer; 
+            font-family: 'Montserrat', sans-serif; 
+            font-weight: 600; 
+            font-size: 14px;
+            background: transparent; 
+            color: white; 
+            border: 2px solid white;
+            transition: all 0.3s ease;
+        }
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .thanks-text { 
+            font-size: 16px; 
+            font-weight: 700; 
+            color: #ffffff; 
+            margin-top: 35px; 
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+
+        /* Modallar */
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); justify-content: center; align-items: center; z-index: 1000; padding: 20px; }
+        .modal-box { background: white; padding: 25px; border-radius: 20px; width: 100%; max-width: 320px; text-align: center; color: #333; }
+        .modal-title { color: #6F7F5F; margin-bottom: 10px; font-family: 'Playfair Display', serif; }
+        
+        /* İsim ve Mesaj Alanı Stilleri */
+        .input-field { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 10px; font-family: 'Montserrat', sans-serif; margin-bottom: 10px; }
+        textarea { width: 100%; height: 100px; margin-bottom: 15px; padding: 12px; border: 1px solid #ddd; border-radius: 10px; resize: none; font-family: 'Montserrat', sans-serif; }
+        
+        .option-btn { background: white; color: #4a4234; border: 1px solid #6F7F5F; margin-bottom: 10px; width: 100%; padding: 10px; border-radius: 20px; cursor: pointer; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <div class="welcome-screen" onclick="scrollToCard()">
+        <div class="scroll-hint">
+            AŞAĞI KAYDIRIN <i class="fa-solid fa-chevron-down"></i>
+        </div>
+    </div>
+
+    <div class="main-content" id="wedding-card">
+        <div class="date-time-split">
+            <div class="split-box"><h2>5 Haziran</h2><p>2026</p></div>
+            <div class="divider"></div>
+            <div class="split-box"><h2>Saat 14:00</h2><p>Cuma</p></div>
+        </div>
+
+        <div class="countdown-container" id="countdown">
+            <div class="count-item"><span class="count-number" id="days">00</span><span class="count-label">Gün</span></div>
+            <div class="count-item"><span class="count-number" id="hours">00</span><span class="count-label">Saat</span></div>
+            <div class="count-item"><span class="count-number" id="minutes">00</span><span class="count-label">Dakika</span></div>
+        </div>
+
+        <div class="program-section">
+            <h3 class="program-title">Nikah Programı</h3>
+            <ul class="program-list">
+                <li>11:50 - Rize damat evinden çıkış & konvoy</li>
+                <li>12:30 - Trabzon Of'ta cuma namazı</li>
+                <li>13:10 - Gelin alma & düğün salonuna geçiş</li>
+                <li>14:00 - Nikah merasimi</li>
+            </ul>
+        </div>
+
+        <div class="action-area">
+            <a href="https://goo.gl/maps/M8izV9FUBxasoX6m9" target="_blank" class="map-container">
+                <i class="fa-solid fa-location-dot map-icon"></i>
+                <span class="map-label">KONUM</span>
+                <span class="map-text">RİZE BELEDİYESİ<br>NİKAH SALONU</span>
+            </a>
+
+            <div class="heart-section">
+                <i class="fa-regular fa-heart heart-outline"></i>
+                <span class="selam-text">Katılamayan sevdiklerimiz için iyi dileklerinizi iletmek isterseniz:</span>
+            </div>
+
+            <button class="btn-outline" onclick="openModal('gift-page')">❤︎ İYİ DİLEK BIRAK ❤︎</button>
+            <p class="thanks-text" onclick="adminLogin()">Teşekkür ederiz</p>
+        </div>
+    </div>
+
+    <!-- Modallar -->
+    <div id="gift-page" class="modal" onclick="closeByOverlay(event, 'gift-page')">
+        <div class="modal-box">
+            <h3 class="modal-title">Hediye Seçenekleri</h3>
+            <button class="option-btn" onclick="openModal('iban-pop')">Hesap Bilgileri</button>
+            <button class="option-btn" onclick="openModal('msg-pop')">Mesaj Gönder</button>
+            <button style="background:none; color:#999; font-size:12px; border:none; cursor:pointer;" onclick="closeModal('gift-page')">Kapat</button>
+        </div>
+    </div>
+
+    <div id="iban-pop" class="modal" onclick="closeByOverlay(event, 'iban-pop')">
+        <div class="modal-box">
+            <h3 class="modal-title">Hesap Bilgileri</h3>
+            <div style="margin-bottom: 20px; padding: 10px; border-bottom: 1px dashed #eee;">
+                <p style="font-size: 11px; color: #888;">DAMAT</p>
+                <p style="margin: 5px 0;"><strong>ABDUL KADİR BÜYÜK</strong></p>
+                <div style="background:#f9f9f9; padding:12px; border-radius:10px; word-break:break-all; font-weight:600; font-size:13px; border: 1px solid #f0f0f0;">TR78 0006 2000 5150 0006 9829 73</div>
+            </div>
+            <div style="margin-bottom: 20px; padding: 10px;">
+                <p style="font-size: 11px; color: #888;">GELİN</p>
+                <p style="margin: 5px 0;"><strong>HACERE CORDANOĞLU</strong></p>
+                <div style="background:#f9f9f9; padding:12px; border-radius:10px; word-break:break-all; font-weight:600; font-size:13px; border: 1px solid #f0f0f0;">TR98 0001 2009 7720 0001 0145 35</div>
+            </div>
+            <button style="background:#6F7F5A; color:white; width:100%; padding:12px; border-radius:25px; border:none; cursor:pointer;" onclick="closeModal('iban-pop')">Geri Dön</button>
+        </div>
+    </div>
+
+    <!-- Mesaj Yazma Modalı (İsim Alanı Eklenmiş) -->
+    <div id="msg-pop" class="modal" onclick="closeByOverlay(event, 'msg-pop')">
+        <div class="modal-box">
+            <h3 class="modal-title">Mesaj Bırakın</h3>
+            <input type="text" id="guest-name" class="input-field" placeholder="Adınız Soyadınız">
+            <textarea id="msg-input" placeholder="Güzel dileklerinizi buraya yazabilirsiniz..."></textarea>
+            <button id="send-btn" style="background:#6F7F5A; color:white; width:100%; padding:12px; border-radius:25px; border:none; cursor:pointer; font-weight:600;" onclick="sendGuestMsg()">Gönder</button>
+            <button class="option-btn" style="border:none; margin-top:10px;" onclick="closeModal('msg-pop')">İptal</button>
+        </div>
+    </div>
+
+    <script>
+        function scrollToCard() { document.getElementById('wedding-card').scrollIntoView({ behavior: 'smooth' }); }
+
+        const targetDate = new Date("June 5, 2026 14:00:00").getTime();
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+            if (distance < 0) { document.getElementById("countdown").innerHTML = "MUTLULUKLAR!"; return; }
+            document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+            document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000); updateCountdown();
+
+        function openModal(id) { 
+            document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+            document.getElementById(id).style.display = 'flex'; 
+        }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+        function closeByOverlay(e, id) { if(e.target.id === id) closeModal(id); }
+        
+        // MESAJ GÖNDERME FONKSİYONU
+        function sendGuestMsg() {
+            const name = document.getElementById('guest-name').value;
+            const message = document.getElementById('msg-input').value;
+            
+            // GOOGLE SHEETS URL BURAYA GELECEK
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbwh5JtlgjBmvrYfeXIMwm-gWe0lfYdLW2rhCx3oax_NSfGCCO7O6TCOy3qdcAgSYU-u/exec'; 
+
+            if(name.trim() === "" || message.trim() === "") {
+                alert("Lütfen hem isminizi hem de mesajınızı yazın.");
+                return;
+            }
+
+            const btn = document.getElementById('send-btn');
+            btn.innerText = "Gönderiliyor...";
+            btn.disabled = true;
+
+            // 1. Excel'e Gönder (Online Saklama)
+            fetch(scriptURL, { 
+                method: 'POST', 
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: 'message=' + encodeURIComponent(name + ": " + message)
+            })
+            .then(() => {
+                // 2. LocalStorage'a Kaydet (Admin Paneli İçin)
+                let messages = JSON.parse(localStorage.getItem('wedding_msgs') || "[]");
+                messages.push({ name: name, text: message, date: new Date().toLocaleString('tr-TR') });
+                localStorage.setItem('wedding_msgs', JSON.stringify(messages));
+
+                alert("İyi dilekleriniz iletildi, teşekkür ederiz!");
+                document.getElementById('guest-name').value = "";
+                document.getElementById('msg-input').value = "";
+                closeModal('msg-pop');
+                btn.innerText = "Gönder";
+                btn.disabled = false;
+            })
+            .catch(error => {
+                alert("Bir hata oluştu, lütfen tekrar deneyin.");
+                btn.disabled = false;
+                btn.innerText = "Gönder";
+            });
+        }
+
+        function adminLogin() {
+            const pass = prompt("Şifreyi giriniz:");
+            if(pass === "1234") {
+                const messages = JSON.parse(localStorage.getItem('wedding_msgs') || "[]");
+                if(messages.length === 0) alert("Henüz mesaj yok.");
+                else {
+                    const msgList = messages.map(m => `[${m.date}]\n${m.name}: ${m.text}`).join('\n---\n');
+                    alert("Gelen Mesajlar:\n\n" + msgList);
+                }
+            } else if (pass !== null) {
+                alert("Hatalı şifre!");
+            }
+        }
+    </script>
+</body>
+</html>
